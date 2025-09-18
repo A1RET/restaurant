@@ -1,0 +1,14 @@
+.footer__inner {
+	--colunms-count: 2;
+	display: grid;
+	grid-template-columns: repeat(var(--colunms-count), minmax(1px, 1fr));
+	gap: 20px;
+	padding: 20px 0;
+	background-color: #fff;
+}
+
+@media (min-width: 769px) {
+	.footer__inner {
+		--colunms-count: 4;
+	}
+}

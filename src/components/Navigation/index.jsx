@@ -1,10 +1,12 @@
-function Navigation({ links }) {
+import "./index.css";
+
+function Navigation({ links, className = "" }) {
   return (
-    <nav>
-      <ul>
+    <nav className={['navigation', className].join(' ')}>
+      <ul className="navigation__list">
         {links.map((link) => (
-          <li key={link.name}>
-            <a href={link.href}>{link.name}</a>
+          <li key={link.name} className="navigation__item">
+            <a className="navigation__link" href={link.href}>{link.name}</a>
           </li>
         ))}
       </ul>

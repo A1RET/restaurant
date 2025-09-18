@@ -1,0 +1,15 @@
+.header__inner {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: center;
+	gap: 20px;
+	padding: 20px 0;
+	background-color: #fff;
+}
+
+@media (min-width: 769px) {
+	.header__inner {
+		flex-direction: row;
+	}
+}

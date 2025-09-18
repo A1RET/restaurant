@@ -27,7 +27,7 @@ function App() {
             alt="Little Lemon"
           />
         </a>
-        <Navigation links={navigationLinks} />
+        <Navigation links={navigationLinks} className="navigation--header" />
       </Header>
       <Main>Main</Main>
       <Footer navigationLinks={navigationLinks}/>
