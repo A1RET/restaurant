@@ -1,8 +1,4 @@
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -11,6 +7,7 @@
 
 html {
 	line-height: 1.15;
+	font-weight: 400;
 	-webkit-text-size-adjust: 100%;
 }
 
@@ -35,15 +32,6 @@ hr {
 pre {
 	font-family: monospace, monospace;
 	font-size: 1em;
-}
-
-a {
-	font-weight: 500;
-	color: #646cff;
-	text-decoration: inherit;
-}
-a:hover {
-	color: #535bf2;
 }
 
 img {

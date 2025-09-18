@@ -1,8 +1,21 @@
 #root {
+	--primary-color-1: #F4CE14;
+	--primary-color-2: #495E57;
+	--secondary-color-1: #EE9972;
+	--secondary-color-2: #FBDABB;
+	--white-color: #FFFFFF;
+	--black-color: #333333;
+	--gray-color: #EDEFEE;
+
 	display: flex;
 	flex-direction: column;
 	width: 100%;
 	min-height: 100vh;
+}
+
+html {
+	font-family: Karla, sans-serif;
+	color: var(--primary-color-2);
 }
 
 .container {
@@ -16,6 +29,10 @@ h1, h2, h3, h4, h5, h6 {
 	margin: 0;
 }
 
+h1, .h1, h2, .h2 {
+	font-family: "Markazi Text";
+}
+
 .h1, .h2, .h3, .h4, .h5, .h6 {
 	margin-bottom: 10px;
 }
@@ -24,4 +41,31 @@ ul, ol {
 	list-style: none;
 	margin: 0;
 	padding: 0;
+}
+
+a {
+	color: var(--primary-color-2);
+	text-decoration: inherit;
+}
+
+a:hover,
+a:focus {
+	text-decoration: underline;
+}
+
+.button-primary {
+	padding: 0.5rem 1rem;
+	border-radius: 2rem;
+	background-color: var(--primary-color-1);
+	color: var(--primary-color-2);
+	font-weight: bold;
+	border: 0.1875rem solid var(--primary-color-1);
+	transition: background, border, color 0.5s;
+}
+
+.button-primary:hover,
+.button-primary:focus {
+	background-color: var(--primary-color-2);
+	border-color: var(--primary-color-2);
+	color: var(--white-color);
 }
