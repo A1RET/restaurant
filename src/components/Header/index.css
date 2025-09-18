@@ -1,15 +1,19 @@
 .header__inner {
 	display: flex;
-	flex-direction: column;
+	flex-direction: row;
 	justify-content: space-between;
-	align-items: center;
 	gap: 20px;
-	padding: 20px 0;
 	background-color: #fff;
 }
 
+.header__menu-btn {
+	position: relative;
+	width: auto;
+	z-index: 101;
+}
+
 @media (min-width: 769px) {
-	.header__inner {
-		flex-direction: row;
+	.header__menu-btn {
+		display: none;
 	}
 }
