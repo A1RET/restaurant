@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { useLocation, Link } from 'react-router-dom'
 
 import "./index.css";
 
@@ -12,12 +12,16 @@ const navigationLinks = [
 ];
 
 function Navigation({ className = "" }) {
+  const { pathname } = useLocation();
+
   return (
     <nav className={['navigation', className].join(' ')}>
       <ul className="navigation__list">
         {navigationLinks.map((link) => (
           <li key={link.name} className="navigation__item">
-            <Link className="navigation__link" to={link.href}>{link.name}</Link>
+            <Link className={`navigation__link ${pathname === link.href ? 'active' : ''}`} to={link.href}>
+              {link.name}
+            </Link>
           </li>
         ))}
       </ul>
