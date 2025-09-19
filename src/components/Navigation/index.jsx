@@ -1,12 +1,14 @@
+import { Link } from 'react-router-dom'
+
 import "./index.css";
 
 const navigationLinks = [
   { name: "Home", href: "/" },
-  { name: "About", href: "#" },
-  { name: "Menu", href: "#" },
-  { name: "Reservations", href: "#" },
-  { name: "Order Online", href: "#" },
-  { name: "Login", href: "#" },
+  { name: "About", href: "/about" },
+  { name: "Menu", href: "/menu" },
+  { name: "Reservations", href: "/reservation" },
+  { name: "Order Online", href: "/order" },
+  { name: "Login", href: "/login" },
 ];
 
 function Navigation({ className = "" }) {
@@ -15,7 +17,7 @@ function Navigation({ className = "" }) {
       <ul className="navigation__list">
         {navigationLinks.map((link) => (
           <li key={link.name} className="navigation__item">
-            <a className="navigation__link" href={link.href}>{link.name}</a>
+            <Link className="navigation__link" to={link.href}>{link.name}</Link>
           </li>
         ))}
       </ul>
