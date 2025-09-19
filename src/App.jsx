@@ -7,7 +7,7 @@ import Footer from "./components/Footer";
 
 import "./App.css";
 
-const HomePage = lazy(() => import("./components/Pages/HomePage.jsx"));
+const HomePage = lazy(() => import("./components/Pages/HomePage"));
 const ReservationPage = lazy(() => import("./components/Pages/ReservationPage.jsx"));
 const Page404 = lazy(() => import("./components/Pages/Page404.jsx"));
 

@@ -39,6 +39,8 @@ pre {
 }
 
 img {
+	display: block;
+	max-width: 100%;
 	border-style: none;
 }
 
@@ -167,4 +169,8 @@ template {
 
 [hidden] {
 	display: none;
+}
+
+blockquote {
+	margin: 0;
 }

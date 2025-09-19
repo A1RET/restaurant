@@ -1,0 +1,24 @@
+.testimonial-card {
+	display: flex;
+	flex-direction: column;
+	min-height: 22.75rem;
+	height: 100%;
+	padding: 1rem;
+	background-color: var(--white-color);
+	border-radius: 1rem;
+}
+
+.testimonial-card__image {
+	width: 8rem;
+	margin: 0 auto 0.5rem auto;
+	border-radius: 50%;
+}
+
+.testimonial-card h4 {
+	margin: 0 auto 1rem auto;
+}
+
+.testimonial-card__rating {
+	display: flex;
+	gap: 0.1rem;
+}

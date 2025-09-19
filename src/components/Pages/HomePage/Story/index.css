@@ -1,0 +1,46 @@
+.story {
+	display: grid;
+	grid-template-columns: 1fr;
+	grid-template-rows: auto auto;
+	gap: 1.25rem;
+}
+
+.story__description h1 {
+	color: var(--primary-color-1);
+}
+
+.story__description p {
+	padding-top: 1.5rem;
+}
+
+.story__chefs {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1rem;
+}
+
+.story__chefs img {
+	border-radius: 1rem;
+}
+
+@media (min-width: 716px) {
+	.story__chefs {
+		grid-template-columns: 2fr 2fr;
+	}
+
+	.story__chefs img {
+		flex: 1;
+	}
+}
+
+@media (min-width: 916px) {
+	.story {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.story__chefs {
+		grid-template-columns: 1fr;
+	}
+}
+
+
