@@ -78,3 +78,12 @@ a:focus {
 	border-color: var(--primary-color-2);
 	color: var(--white-color);
 }
+
+.button-primary:disabled:hover,
+.button-primary:disabled:hover,
+.button-primary:disabled {
+	color: var(--primary-color-2);
+	background-color: var(--gray-color);
+	border-color: var(--gray-color);
+	cursor: not-allowed;
+}

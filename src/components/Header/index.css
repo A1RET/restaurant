@@ -6,6 +6,10 @@
 	background-color: #fff;
 }
 
+.header__logo {
+	padding: 0.5rem 0;
+}
+
 .header__menu-btn {
 	position: relative;
 	width: auto;

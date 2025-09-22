@@ -19,8 +19,8 @@ function Header() {
     <header className="header">
       <div className="container">
         <div className="header__inner">
-          <Link className="logo" to="/">
-            <img className="logo__image" src={logo} width="250" height="69" alt="Little Lemon" />
+          <Link className="header__logo" to="/">
+            <img className="header__logo-image" src={logo} width="250" height="69" alt="Little Lemon" />
           </Link>
           <Navigation className={`navigation--header ${isMenuOpen ? 'active' : ''}`} />
           <button className="header__menu-btn">

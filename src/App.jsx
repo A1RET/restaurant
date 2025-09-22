@@ -8,7 +8,7 @@ import Footer from "./components/Footer";
 import "./App.css";
 
 const HomePage = lazy(() => import("./components/Pages/HomePage"));
-const ReservationPage = lazy(() => import("./components/Pages/ReservationPage.jsx"));
+const BookingPage = lazy(() => import("./components/Pages/BookingPage"));
 const Page404 = lazy(() => import("./components/Pages/Page404.jsx"));
 
 function App() {
@@ -18,7 +18,7 @@ function App() {
       <Main>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/reservation" element={<ReservationPage />} />
+          <Route path="/reservation" element={<BookingPage />} />
           <Route path="/about" element={<Page404 />} />
           <Route path="/menu" element={<Page404 />} />
           <Route path="/order" element={<Page404 />} />
