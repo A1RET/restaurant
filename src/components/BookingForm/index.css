@@ -1,0 +1,22 @@
+.booking-form--confirmed {
+	text-align: center;
+	padding: 1.875rem 0 1.875rem 0;
+}
+
+.booking-form__form {
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+	max-width: 28.125rem;
+	margin: 0 auto;
+	padding: 3rem 2rem;
+}
+
+.booking-form__header {
+	background-color: var(--primary-color-2);
+}
+.booking-form__title {
+	color: var(--white-color);
+	text-align: center;
+	padding: 1.875rem 0 1.875rem 0;
+}
