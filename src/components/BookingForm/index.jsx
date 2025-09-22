@@ -3,24 +3,15 @@ import FormField from '../Forms/FormField';
 
 import './index.css';
 
-function BookingForm() {
+function BookingForm({
+  availableTimes,
+  onDateChange
+}) {
   const minimumDate = new Date().toISOString().split('T')[0];
-  const availableTimes = [
-    '17:00',
-    '17:30',
-    '18:00',
-    '18:30',
-    '19:00',
-    '19:30',
-    '20:00',
-    '20:30',
-    '21:00',
-    '21:30',
-  ];
+
   const minimumNumberOfGuests = 1;
   const maximumNumberOfGuests = 10;
   const occasions = ['Birthday', 'Anniversary'];
-
   const [formSent, setFormSent] = useState(false);
   const [date, setDate] = useState(minimumDate);
   const [time, setTime] = useState(availableTimes[0]);
@@ -44,6 +35,7 @@ function BookingForm() {
       date: date === '',
     }));
     setDate(date);
+    onDateChange(date);
   };
 
   const handleTimeChange = e => {
