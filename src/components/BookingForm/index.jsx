@@ -5,7 +5,8 @@ import './index.css';
 
 function BookingForm({
   availableTimes,
-  onDateChange
+  onDateChange,
+  onSubmit
 }) {
   const minimumDate = new Date().toISOString().split('T')[0];
 
@@ -53,9 +54,9 @@ function BookingForm({
 
   const handleFormSubmit = e => {
     e.preventDefault();
-    console.log({ date, time, numberOfGuests, occasion, });
+    const isSent = onSubmit({ date, time, numberOfGuests, occasion });
 
-    setFormSent(true);
+    setFormSent(isSent);
   };
 
   const bookConfirmed = () => (

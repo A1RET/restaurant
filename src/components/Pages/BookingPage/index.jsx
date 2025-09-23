@@ -1,39 +1,40 @@
 import { useReducer } from 'react';
+import { fetchAPI, submitAPI } from '../../../utils/api';
 
 import BookingForm from '../../BookingForm';
 
 import './index.css';
 
-const timesOptions = [
-  '17:00',
-  '17:30',
-  '18:00',
-  '18:30',
-  '19:00',
-  '19:30',
-  '20:00',
-  '20:30',
-  '21:00',
-  '21:30',
-];
-
-function updateTimes(availableTimes)  {
-  return  availableTimes;
+function updateTimes(availableTimes, date)  {
+  const response = fetchAPI(new Date(date));
+  return (response.length !== 0) ? response : availableTimes;
 }
 
 function initializeTimes(initialAvailableTimes) {
-  return [...initialAvailableTimes];
+  return [...initialAvailableTimes, ...fetchAPI(new Date())];
 }
 
 function BookingPage() {
   const [
     availableTimes,
     dispatchTimeUpdate
-  ] = useReducer(updateTimes, timesOptions, initializeTimes);
+  ] = useReducer(updateTimes, [], initializeTimes);
+
+  function submitForm(data) {
+    const response = submitAPI();
+
+    if (response) {
+      console.log(data);
+
+      return true;
+    }
+
+    return false;
+  }
 
   return (
     <div className="booking-page">
-      <BookingForm availableTimes={availableTimes} onDateChange={dispatchTimeUpdate}/>
+      <BookingForm availableTimes={availableTimes} onDateChange={dispatchTimeUpdate} onSubmit={submitForm} />
     </div>
   )
 }
