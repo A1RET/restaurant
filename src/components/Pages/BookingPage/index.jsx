@@ -6,12 +6,12 @@ import BookingForm from '../../BookingForm';
 
 import './index.css';
 
-function updateTimes(availableTimes, date)  {
+export function updateTimes(availableTimes, date)  {
   const response = fetchAPI(new Date(date));
   return (response.length !== 0) ? response : availableTimes;
 }
 
-function initializeTimes(initialAvailableTimes) {
+export function initializeTimes(initialAvailableTimes) {
   return [...initialAvailableTimes, ...fetchAPI(new Date())];
 }
 
