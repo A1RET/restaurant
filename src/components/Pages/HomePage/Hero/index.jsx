@@ -13,7 +13,7 @@ const Hero = () => {
             We are a family owned Mediterranean restaurant,
             focused on traditional recipes served with a modern twist.
           </p>
-          <Link className="button-primary" to="/reservation">
+          <Link className="button-primary" to="/booking">
             Reserve a table
           </Link>
         </div>

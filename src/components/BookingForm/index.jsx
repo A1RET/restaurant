@@ -13,7 +13,7 @@ function BookingForm({
   const minimumNumberOfGuests = 1;
   const maximumNumberOfGuests = 10;
   const occasions = ['Birthday', 'Anniversary'];
-  const [formSent, setFormSent] = useState(false);
+
   const [date, setDate] = useState(minimumDate);
   const [time, setTime] = useState(availableTimes[0]);
   const [
@@ -54,19 +54,10 @@ function BookingForm({
 
   const handleFormSubmit = e => {
     e.preventDefault();
-    const isSent = onSubmit({ date, time, numberOfGuests, occasion });
-
-    setFormSent(isSent);
+    onSubmit({ date, time, numberOfGuests, occasion });
   };
 
-  const bookConfirmed = () => (
-    <div className="booking-form booking-form--confirmed container">
-      <h2 className="h2">Your reservation has been confirmed.</h2>
-      <p>You will receive an email with all the details.</p>
-    </div>
-  );
-
-  return formSent ? bookConfirmed() : (
+  return (
     <section className="booking-form">
       <div className="booking-form__header">
         <h2 className="h2 booking-form__title container">Table reservation</h2>

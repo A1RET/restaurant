@@ -1,4 +1,5 @@
 import { useReducer } from 'react';
+import { useNavigate } from "react-router";
 import { fetchAPI, submitAPI } from '../../../utils/api';
 
 import BookingForm from '../../BookingForm';
@@ -19,12 +20,13 @@ function BookingPage() {
     availableTimes,
     dispatchTimeUpdate
   ] = useReducer(updateTimes, [], initializeTimes);
+  const navigate = useNavigate();
 
   function submitForm(data) {
     const response = submitAPI();
 
     if (response) {
-      console.log(data);
+      navigate('/booking-confirmed');
 
       return true;
     }
