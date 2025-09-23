@@ -14,38 +14,48 @@ function BookingForm({
   const maximumNumberOfGuests = 10;
   const occasions = ['Birthday', 'Anniversary'];
 
-  const [date, setDate] = useState(minimumDate);
-  const [time, setTime] = useState(availableTimes[0]);
-  const [
-    numberOfGuests,
-    setNumberGuests
-  ] = useState(minimumNumberOfGuests);
-  const [occasion, setOccasion] = useState(occasions[0]);
+  const [formData, setFormData] = useState({
+    date: minimumDate,
+    time: availableTimes[0],
+    guests: minimumNumberOfGuests,
+    occasion: occasions[0],
+  });
 
   const [errors, setErrors] = useState({
     date: false,
     time: false,
-    numberOfGuests: false,
+    guests: false,
     occasion: false,
   });
 
-  const handleDateChange = e => {
-    const date = e.target.value;
-    setErrors(prevErrors => ({
-      ...prevErrors,
-      date: date === '',
+  const handleFieldChange = e => {
+    const field = e.target.name;
+    const value = e.target.value;
+    setFormData(prevFormData => ({
+      ...prevFormData,
+      [field]: value,
     }));
-    setDate(date);
-    onDateChange(date);
-  };
 
-  const handleTimeChange = e => {
-    const time = e.target.value;
+    let isFieldValid = value === '';
+    if (field === 'date') {
+      isFieldValid = value === '' || value < minimumDate;
+    }
+    if (field === 'guests') {
+      isFieldValid = value === '' || value > maximumNumberOfGuests || value < minimumNumberOfGuests;
+    }
+    if (field === 'time') {
+      isFieldValid = value === '' || availableTimes.includes(value);
+    }
+    if (field === 'occasion') {
+      isFieldValid = value === '' || occasions.includes(value);
+    }
+
     setErrors(prevErrors => ({
       ...prevErrors,
-      time: time === '',
+      [field]: isFieldValid,
     }));
-    setTime(time);
+
+    isFormValid()
   };
 
   const isFormValid = () => {
@@ -54,7 +64,7 @@ function BookingForm({
 
   const handleFormSubmit = e => {
     e.preventDefault();
-    onSubmit({ date, time, numberOfGuests, occasion });
+    onSubmit(formData);
   };
 
   return (
@@ -65,8 +75,8 @@ function BookingForm({
       <div className="container">
         <form className="booking-form__form" onSubmit={handleFormSubmit}>
           <FormField label="Date" id="date" hasError={errors.date} errorMessage="Please choose a valid date">
-            <input type="date" id="date" name="date" min={minimumDate} value={date} required={true}
-              onChange={handleDateChange} />
+            <input type="date" id="date" name="date" min={minimumDate} value={formData.date} required={true}
+              onChange={handleFieldChange} />
           </FormField>
           <FormField
             label="Time"
@@ -77,9 +87,9 @@ function BookingForm({
             <select
               id="time"
               name="time"
-              value={time}
+              value={formData.time}
               required={true}
-              onChange={handleTimeChange}
+              onChange={handleFieldChange}
             >
               {availableTimes.map(times =>
                 <option data-testid="booking-time-option" key={times}>
@@ -90,19 +100,19 @@ function BookingForm({
           </FormField>
           <FormField
             label="Number of guests"
-            id="number-guests"
-            hasError={errors.numberOfGuests}
+            id="guests"
+            hasError={errors.guests}
             errorMessage="Please enter a number between 1 and 10"
           >
             <input
               type="number"
-              id="number-guests"
-              name="number-guests"
-              value={numberOfGuests}
+              id="guests"
+              name="guests"
+              value={formData.guests}
               min={minimumNumberOfGuests}
               max={maximumNumberOfGuests}
               required={true}
-              onChange={e => setNumberGuests(e.target.value)}
+              onChange={handleFieldChange}
             />
           </FormField>
           <FormField
@@ -114,9 +124,9 @@ function BookingForm({
             <select
               id="occasion"
               name="occasion"
-              value={occasion}
+              value={formData.occasion}
               required={true}
-              onChange={e => setOccasion(e.target.value)}
+              onChange={handleFieldChange}
             >
               {occasions.map(occasion =>
                 <option data-testid="booking-occasion-option" key={occasion}>

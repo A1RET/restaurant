@@ -26,6 +26,8 @@ function BookingPage() {
     const response = submitAPI();
 
     if (response) {
+      console.log(data);
+
       navigate('/booking-confirmed');
 
       return true;
